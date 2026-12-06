@@ -1,0 +1,55 @@
+name: verify changes
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: build the image and smoke-test it
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+        with:
+          driver: docker-container
+
+      - name: build the amd64 image
+        uses: docker/bake-action@59cb1203cd42bcefd40a1b6d73b589e48c86040e # v7.5.0
+        with:
+          targets: default
+          load: true
+          push: false
+          vars: |
+            GIT_SHA=${{ github.sha }}
+          set: |
+            *.platform=linux/amd64
+            *.tags=creative-portfolio:verify
+
+      - name: smoke-test the image
+        run: |
+          set -euo pipefail
+          docker run --rm creative-portfolio:verify caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
+
+          docker run -d --name web -p 8080:80 creative-portfolio:verify
+          trap 'docker logs web; docker rm -f web > /dev/null' EXIT
+          for _ in $(seq 1 20); do
+            curl -fsS -o /dev/null http://localhost:8080/ && break
+            sleep 0.5
+          done
+
+          curl -fsS http://localhost:8080/ | grep -q 'Sujoy Das'
+          # clean URLs: /photos and /film must resolve
+          curl -fsS -o /dev/null http://localhost:8080/photos/
+          curl -fsS -o /dev/null http://localhost:8080/film/
