@@ -43,7 +43,7 @@ jobs:
           vars: |
             GIT_SHA=${{ github.sha }}
 
-      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331402ce7ca8a3ab # v4.1.4
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
 
       - name: sign image
         env:
