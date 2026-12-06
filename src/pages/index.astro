@@ -1,0 +1,177 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { previewPhotos } from '../data/photos';
+import heroImg from '../assets/photos/sikkim_menmecho_lake.jpg';
+---
+
+<Base
+  title="Sujoy Das — Photography & Film"
+  description="Sujoy Das — photos and videos, mostly of the mountains. An aspiring photographer and filmmaker, still learning."
+>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-media">
+      <Image
+        src={heroImg}
+        alt=""
+        widths={[1280, 1920]}
+        sizes="100vw"
+        format="avif"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+    <div class="hero-scrim"></div>
+    <div class="wrap hero-content">
+      <p class="eyebrow">Photography · Videography · Cinematography</p>
+      <h1>Sujoy Das</h1>
+      <p class="lede">Photos and videos, mostly of the mountains and the long roads up to them.</p>
+      <p class="sub">I'm still learning my way around a camera, and I'm enjoying that part.</p>
+      <div class="hero-actions">
+        <a href="/photos" class="btn btn-primary">View my work</a>
+        <a href="/#contact" class="btn btn-ghost">Get in touch</a>
+      </div>
+    </div>
+    <div class="scroll-hint"><span>Scroll</span><span class="line"></span></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="wrap about-grid">
+      <div class="reveal">
+        <p class="eyebrow">About</p>
+        <p class="statement" style="margin-top:1rem;">Still learning. Still getting it wrong. <em>Still hooked.</em></p>
+      </div>
+      <div class="about-copy reveal">
+        <p>I'm Sujoy. I write software for a living. Everything else I do tends to happen in the mountains, usually with a camera nearby.</p>
+        <p>Most of what I've shot so far is from trips to Himachal, Ladakh, and Sikkim. Long drives, cold mornings, and places quiet enough to hear myself think.</p>
+        <p>I don't have a big portfolio yet. What's here is honest about where I'm at, which felt better than padding it out with things I'm not proud of.</p>
+        <p class="signature">— Sujoy</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CRAFT -->
+  <section class="section craft" id="craft">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">The craft</p>
+        <h2>What I'm working on</h2>
+        <p>What I've been spending time on lately.</p>
+      </div>
+
+      <div class="craft-grid">
+        <div class="craft-item reveal">
+          <span class="num">01</span>
+          <h3>Photography</h3>
+          <p>Landscapes, street, the odd portrait. Trying to get better at noticing things worth keeping.</p>
+          <span class="status">Learning</span>
+        </div>
+        <div class="craft-item reveal">
+          <span class="num">02</span>
+          <h3>Videography</h3>
+          <p>Small travel films. Mostly stuff I'd be gutted to miss.</p>
+          <span class="status">Mostly for fun</span>
+        </div>
+        <div class="craft-item reveal">
+          <span class="num">03</span>
+          <h3>Cinematography</h3>
+          <p>Learning how light works, and how to move a camera without making people seasick.</p>
+          <span class="status">Studying</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHOTOGRAPHY PREVIEW -->
+  <section class="section" id="photography">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Photography</p>
+        <h2>Still frames</h2>
+        <p>A few favourites from trips to the Himalaya. Nothing fancy, just places I liked enough to keep going back to.</p>
+        <a href="/photos" class="head-link">See all photos</a>
+      </div>
+
+      <div class="photo-grid">
+        {previewPhotos.map((photo) => (
+          <a href="/photos" class="tile reveal">
+            <Image
+              src={photo.src}
+              alt={photo.alt}
+              widths={[640, 960]}
+              sizes="(max-width: 860px) 100vw, 50vw"
+              loading="lazy"
+            />
+            <figcaption class="cap">
+              <h3>{photo.title}</h3>
+              <span>{photo.location}</span>
+            </figcaption>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FILM TEASER -->
+  <section class="section" id="film">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Film</p>
+        <h2>Moving images</h2>
+        <p>Two videos I've made. Both happen to be road trips, which tells you something.</p>
+        <a href="/film" class="head-link">Visit my channel</a>
+      </div>
+
+      <div class="film-grid">
+        <article class="film-card reveal">
+          <div class="film-frame">
+            <iframe
+              src="https://www.youtube.com/embed/rZZWj7x4Chw"
+              title="Drive to Rohtang La"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen></iframe>
+          </div>
+          <div class="film-meta">
+            <span class="tag">Travel film</span>
+            <h3>Drive to Rohtang La</h3>
+            <p>A high-pass road trip, shot along the way.</p>
+          </div>
+        </article>
+
+        <article class="film-card reveal">
+          <div class="film-frame">
+            <iframe
+              src="https://www.youtube.com/embed/pDxthxHQa98"
+              title="Kolkata to Himachal in an i20"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen></iframe>
+          </div>
+          <div class="film-meta">
+            <span class="tag">Road journal</span>
+            <h3>Kolkata to Himachal in an i20</h3>
+            <p>A long drive from the plains into the mountains.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact" id="contact">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">Contact</p>
+        <h2>Say hello.</h2>
+        <p>If you've got a project in mind, or just want to talk about cameras and mountains, feel free to get in touch.</p>
+        <div class="contact-actions">
+          <a href="mailto:me@sujoykd.com" class="btn btn-primary">Email me</a>
+          <a href="/photos" class="btn btn-ghost">See the work</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

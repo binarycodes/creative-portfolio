@@ -1,0 +1,83 @@
+---
+import { getImage, Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { photos } from '../data/photos';
+
+// Pre-resolve full-size URLs for the lightbox (build-time image optimization).
+const shots = await Promise.all(
+  photos.map(async (photo) => ({
+    ...photo,
+    full: (await getImage({ src: photo.src, width: 1920, quality: 85 })).src,
+  }))
+);
+---
+
+<Base
+  title="Photos — Sujoy Das"
+  description="A growing collection of photos from trips to Himachal, Ladakh, and Sikkim. By Sujoy Das, aspiring photographer."
+>
+  <div class="wrap">
+    <div class="page-head">
+      <p class="eyebrow">Photography</p>
+      <h1>Still frames</h1>
+      <p>Favourites from the mountains so far. This page grows as I shoot more — check back.</p>
+    </div>
+
+    <div class="masonry">
+      {shots.map((photo) => (
+        <figure
+          class="shot reveal"
+          data-full={photo.full}
+          data-cap={`${photo.title} — ${photo.location}`}
+        >
+          <Image
+            src={photo.src}
+            alt={photo.alt}
+            widths={[480, 720, 960]}
+            sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 33vw"
+            loading="lazy"
+          />
+          <figcaption class="cap">
+            <h3>{photo.title}</h3>
+            <span>{photo.location}</span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lb-close" id="lbClose" aria-label="Close">×</button>
+    <img src="" alt="" id="lbImg" />
+    <div class="lb-cap" id="lbCap"></div>
+  </div>
+
+  <script>
+    const lb = document.getElementById('lightbox')!;
+    const lbImg = document.getElementById('lbImg') as HTMLImageElement;
+    const lbCap = document.getElementById('lbCap')!;
+
+    document.querySelectorAll<HTMLElement>('.shot').forEach((shot) => {
+      shot.addEventListener('click', () => {
+        lbImg.src = shot.dataset.full || '';
+        lbImg.alt = shot.dataset.cap || '';
+        lbCap.textContent = shot.dataset.cap || '';
+        lb.classList.add('open');
+        lb.setAttribute('aria-hidden', 'false');
+      });
+    });
+
+    const closeLb = () => {
+      lb.classList.remove('open');
+      lb.setAttribute('aria-hidden', 'true');
+    };
+    document.getElementById('lbClose')!.addEventListener('click', closeLb);
+    lb.addEventListener('click', (e) => {
+      if (e.target === lb) closeLb();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLb();
+    });
+  </script>
+</Base>
